@@ -1,0 +1,7 @@
+node_modules/
+.vercel/
+.env*
+!.env.example
+.DS_Store
+public/assets/resume.pdf
+public/index.html

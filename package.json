@@ -1,0 +1,13 @@
+{
+  "name": "jadav-ruthwik-portfolio-v3",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "dev": "npm run build && python3 -m http.server 3000 -d public",
+    "test": "node --test tests/*.test.js"
+  },
+  "engines": {"node": ">=22"},
+  "dependencies": {"@vercel/blob": "3.0.1"}
+}
