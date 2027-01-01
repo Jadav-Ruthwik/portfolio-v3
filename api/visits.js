@@ -1,6 +1,8 @@
 import { get, put } from '@vercel/blob';
-const key='portfolio-visits.json';
-const cookie='portfolio_visit';
+// Start a fresh count for the new canonical portfolio domain.
+const key='portfolio-visits-ruthwikjadav-2027-01-01.json';
+const canonicalHost='ruthwikjadav.vercel.app';
+const cookie='portfolio_visit_v2';
 const options={access:'private',useCache:false};
 const delay=ms=>new Promise(r=>setTimeout(r,ms));
 const hdr={'Cache-Control':'no-store, no-cache, max-age=0','Content-Type':'application/json','X-Content-Type-Options':'nosniff'};
@@ -19,6 +21,8 @@ async function handler(request){
     if(request.method!=='POST')return response({error:'Method not allowed'},405,{'Allow':'GET, POST'});
     const origin=request.headers.get('origin'),url=new URL(request.url);
     if(origin!==url.origin)return response({error:'Invalid origin'},403);
+    // Preview and deployment URLs can read the total but cannot increase it.
+    if(url.hostname!==canonicalHost)return response({count:(await readCount()).count});
     const hasCookie=(request.headers.get('cookie')??'').split(';').some(v=>v.trim()===cookie+'=1');
     if(hasCookie)return response({count:(await readCount()).count});
     for(let attempt=0;attempt<5;attempt++){
