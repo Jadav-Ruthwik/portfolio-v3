@@ -13,7 +13,7 @@ async function readCount(){
   if(!Number.isSafeInteger(obj.count)||obj.count<0)throw Error('Invalid stored count');
   return {count:obj.count,etag:result.blob.etag};
 }
-export default async function handler(request){
+async function handler(request){
   try {
     if(request.method==='GET')return response({count:(await readCount()).count});
     if(request.method!=='POST')return response({error:'Method not allowed'},405,{'Allow':'GET, POST'});
@@ -39,3 +39,6 @@ export default async function handler(request){
     return response({error:'Counter busy'},503);
   }catch(error){console.error('Visit counter unavailable:',error?.name??'Error');return response({error:'Counter unavailable'},503);}
 }
+
+export function GET(request){ return handler(request); }
+export function POST(request){ return handler(request); }
