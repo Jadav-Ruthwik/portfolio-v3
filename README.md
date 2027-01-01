@@ -14,7 +14,7 @@ Open http://localhost:3000. The static site and project filters work locally; th
 - `projects.json`: project catalogue, ordering, technologies and public links.
 - `templates/index.html`: semantic layout, education, research, experience, contact.
 - `public/style.css`, `public/app.js`: responsive styling and accessible client interactions.
-- `public/assets/`: original publicly published portrait. Resume is accessible through the original portfolio.
+- `public/assets/`: original publicly published portrait and the resume supplied by the portfolio owner.
 - `scripts/build.mjs`: renders the project cards into static HTML.
 
 ## Visitor count
